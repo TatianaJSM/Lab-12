@@ -89,11 +89,11 @@
   </style>
 
   <section class="weather" part="weather">
-    <h2 part="city"></h2>
-    <p class="temperature" part="temperature"></p>
-    <p class="status" part="status"></p>
+    <h2 part="city">Cargando...</h2>
+    <p class="temperature" part="temperature">-- °C</p>
+    <p class="status" part="status">Consultando clima</p>
   </section>
-`;var r=class extends HTMLElement{constructor(){super(),this.attachShadow({mode:`open`})}connectedCallback(){if(this.shadowRoot.children.length>0)return;let e=n.content.cloneNode(!0);this.shadowRoot.append(e),this.shadowRoot.querySelector(`h2`).textContent=this.getAttribute(`city`)||`Ciudad`,this.shadowRoot.querySelector(`.temperature`).textContent=this.getAttribute(`temperature`)||`-- °C`,this.shadowRoot.querySelector(`.status`).textContent=this.getAttribute(`status`)||`Sin estado`}};customElements.define(`weather-time`,r);var i=document.createElement(`template`);i.innerHTML=`
+`;var r=class extends HTMLElement{constructor(){super(),this.attachShadow({mode:`open`})}connectedCallback(){if(this.shadowRoot.children.length>0)return;let e=n.content.cloneNode(!0);this.shadowRoot.append(e),this.loadWeather()}async loadWeather(){let e=this.getAttribute(`city`)||`Liberia`;try{let t=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=10.635&longitude=-85.4377&current_weather=true`)).json(),n=t.current_weather.temperature,r=t.current_weather.weathercode;this.shadowRoot.querySelector(`h2`).textContent=e,this.shadowRoot.querySelector(`.temperature`).textContent=`${n} °C`,this.shadowRoot.querySelector(`.status`).textContent=this.getWeatherStatus(r)}catch{this.shadowRoot.querySelector(`h2`).textContent=e,this.shadowRoot.querySelector(`.temperature`).textContent=this.getAttribute(`temperature`)||`31 °C`,this.shadowRoot.querySelector(`.status`).textContent=this.getAttribute(`status`)||`Sunny`}}getWeatherStatus(e){return{0:`Sunny`,1:`Mostly clear`,2:`Partly cloudy`,3:`Cloudy`,45:`Fog`,48:`Fog`,51:`Light drizzle`,53:`Drizzle`,55:`Heavy drizzle`,61:`Rain`,63:`Moderate rain`,65:`Heavy rain`,80:`Rain showers`,95:`Thunderstorm`}[e]||`Weather available`}};customElements.define(`weather-time`,r);var i=document.createElement(`template`);i.innerHTML=`
   <style>
     :host {
       display: block;
